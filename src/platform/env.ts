@@ -1,6 +1,9 @@
 import type { ViewMode } from '../core/types';
 
 export function isChromeExtension(): boolean {
+  if (typeof location !== 'undefined' && location.protocol) {
+    if (location.protocol !== 'chrome-extension:') return false;
+  }
   return (
     typeof chrome !== 'undefined' &&
     typeof chrome.runtime !== 'undefined' &&

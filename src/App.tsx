@@ -38,9 +38,8 @@ export function App() {
   const isExt = useMemo(() => isChromeExtension(), []);
 
   const [state, setState] = useState<AppPersistedState>(() => createDefaultState());
-  const [hydrated, setHydrated] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
-  const [activeTab, setActiveTab] = useState<TabKey>(viewMode === 'popup' ? 'calc' : 'queue');
+  const [activeTab, setActiveTab] = useState<TabKey>('calc');
   const [studioTab, setStudioTab] = useState<Exclude<TabKey, 'calc'>>('queue');
   const [isWide, setIsWide] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 860 : false,
@@ -51,12 +50,15 @@ export function App() {
   // Hydrate initial state from chrome.storage / localStorage
   useEffect(() => {
     let active = true;
-    void loadAppState().then((loaded) => {
-      if (!active) return;
-      setState(loaded);
-      hydratedRef.current = true;
-      setHydrated(true);
-    });
+    void loadAppState()
+      .then((loaded) => {
+        if (!active) return;
+        setState(loaded);
+        hydratedRef.current = true;
+      })
+      .catch(() => {
+        hydratedRef.current = true;
+      });
     const unsubscribe = subscribeStorageChanges((next) => {
       setState(next);
     });
@@ -437,10 +439,6 @@ export function App() {
       />
     );
   };
-
-  if (!hydrated) {
-    return <div className="min-h-screen" />;
-  }
 
   // Compact Pocket Mode (Chrome Popup & Mobile / Narrow Side Panel)
   if (!useStudioSplit) {

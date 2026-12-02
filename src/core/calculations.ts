@@ -43,42 +43,42 @@ export const OUTPUT_FORMATS: Record<
   png8: {
     label: 'PNG 8-bit',
     shortLabel: 'PNG 8b',
-    description: 'RGBA comprimido sin pérdida',
+    description: 'Lossless compressed RGBA',
     bytesPerPixel: 1.45,
     supportsAov: false,
   },
   png16: {
     label: 'PNG 16-bit',
     shortLabel: 'PNG 16b',
-    description: 'Mayor rango tonal para post',
+    description: 'Extended tonal depth for post',
     bytesPerPixel: 2.9,
     supportsAov: false,
   },
   exr16_dwaa: {
     label: 'EXR 16-bit DWAA',
     shortLabel: 'EXR DWAA',
-    description: 'Estándar VFX compacto (half-float)',
+    description: 'Compact VFX standard (half-float)',
     bytesPerPixel: 1.95,
     supportsAov: true,
   },
   exr16_zip: {
     label: 'EXR 16-bit ZIP',
     shortLabel: 'EXR ZIP',
-    description: 'Half-float sin pérdida',
+    description: 'Lossless half-float',
     bytesPerPixel: 4.1,
     supportsAov: true,
   },
   exr32_multi: {
     label: 'EXR 32-bit Multi-pass',
     shortLabel: 'EXR 32b',
-    description: 'Full-float + múltiples pases AOV',
+    description: 'Full-float + multiple AOV passes',
     bytesPerPixel: 9.2,
     supportsAov: true,
   },
   mp4: {
     label: 'MP4 H.264 / H.265',
     shortLabel: 'MP4',
-    description: 'Entrega directa (según FPS y res)',
+    description: 'Direct delivery (by FPS & res)',
     bytesPerPixel: 0.1,
     supportsAov: false,
     isVideo: true,
@@ -105,7 +105,7 @@ export function createDefaultState(nowMs = Date.now()): AppPersistedState {
     version: 2,
     soundEnabled: true,
     calculator: {
-      name: 'Plano Principal',
+      name: 'Main Shot',
       timePerFrame: 2.5,
       timeUnit: 'min',
       frameMode: 'count',
@@ -144,7 +144,7 @@ export function createDefaultState(nowMs = Date.now()): AppPersistedState {
     queue: [],
     timer: {
       status: 'idle',
-      label: 'Plano Principal',
+      label: 'Main Shot',
       totalSeconds: 0,
       remainingSeconds: 0,
       endTimestamp: null,
@@ -292,19 +292,19 @@ export function calculateFarmComparison(
   const timeSavedSeconds = localTotalSeconds - cloudSeconds;
   const costDelta = cloudCost - localElectricCost;
 
-  let recommendation = 'Equilibrado';
+  let recommendation = 'Balanced';
   if (cloudSeconds <= 0 || localTotalSeconds <= 0) {
-    recommendation = 'Configura un tiempo válido';
+    recommendation = 'Enter a valid frame time';
   } else if (cloudCost === 0 && timeSavedSeconds > 0) {
-    recommendation = 'Farm gratuita más rápida';
+    recommendation = 'Free farm is faster';
   } else if (timeSavedSeconds > 3600 * 4 && costDelta < 25) {
-    recommendation = 'Conviene Farm (gran ahorro de tiempo)';
+    recommendation = 'Farm recommended (huge time savings)';
   } else if (localTotalSeconds <= 3600 * 3) {
-    recommendation = 'Conviene Local (render corto y económico)';
+    recommendation = 'Local recommended (short & cheap render)';
   } else if (timeSavedSeconds > 0) {
-    recommendation = 'Farm si el deadline es ajustado';
+    recommendation = 'Use farm if deadline is tight';
   } else {
-    recommendation = 'Tu equipo local iguala o supera esta farm';
+    recommendation = 'Your local rig matches or beats this farm';
   }
 
   return {
@@ -436,7 +436,7 @@ export function formatEta(timestampMs: number, nowMs = Date.now()): string {
   const target = new Date(timestampMs);
   const now = new Date(nowMs);
 
-  const timeStr = target.toLocaleTimeString('es-AR', {
+  const timeStr = target.toLocaleTimeString('en-US', {
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
@@ -445,13 +445,13 @@ export function formatEta(timestampMs: number, nowMs = Date.now()): string {
   const dayStart = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   const dayDiff = Math.round((dayStart(target) - dayStart(now)) / 86400000);
 
-  if (dayDiff === 0) return `Hoy · ${timeStr}`;
-  if (dayDiff === 1) return `Mañana · ${timeStr}`;
+  if (dayDiff === 0) return `Today · ${timeStr}`;
+  if (dayDiff === 1) return `Tomorrow · ${timeStr}`;
 
-  const datePart = target.toLocaleDateString('es-AR', {
+  const datePart = target.toLocaleDateString('en-US', {
     weekday: 'short',
-    day: 'numeric',
     month: 'short',
+    day: 'numeric',
   });
   return `${datePart} · ${timeStr}`;
 }

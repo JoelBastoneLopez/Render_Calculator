@@ -34,8 +34,8 @@ export function notifyWebRenderFinished(label: string): void {
   if (isChromeExtension()) return;
   if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
     try {
-      new Notification('PineRender — ¡Render completado!', {
-        body: `"${label}" ha finalizado según el tiempo estimado.`,
+      new Notification('PineRender — Render Complete!', {
+        body: `"${label}" has finished its estimated render time.`,
         icon: './icons/icon-192.png',
       });
     } catch {

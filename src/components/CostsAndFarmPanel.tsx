@@ -25,7 +25,7 @@ const WATT_PRESETS = [
 ];
 
 const FARM_PRESETS = [
-  { label: 'SheepIt (Gratis)', rate: 0, speed: 1, nodes: 16 },
+  { label: 'SheepIt (Free)', rate: 0, speed: 1, nodes: 16 },
   { label: 'Eco $0.60/h', rate: 0.6, speed: 1.5, nodes: 12 },
   { label: 'GPU Pro $1.50/h', rate: 1.5, speed: 2.5, nodes: 16 },
   { label: 'Express $3.20/h', rate: 3.2, speed: 4, nodes: 32 },
@@ -64,13 +64,13 @@ export function CostsAndFarmPanel({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
             <Zap className="w-4 h-4 text-[var(--accent-orange)]" />
-            <span>Consumo Eléctrico Local</span>
+            <span>Local Power Consumption</span>
           </div>
 
           <select
             value={cost.currency}
             onChange={(e) => onUpdateCost({ currency: e.target.value as CurrencyCode })}
-            aria-label="Moneda"
+            aria-label="Currency"
             className="pine-input rounded-lg px-2 py-1 text-[11px] font-semibold"
           >
             {CURRENCIES.map((c) => (
@@ -103,7 +103,7 @@ export function CostsAndFarmPanel({
         <div className="grid grid-cols-2 gap-2">
           <div>
             <span className="block text-[10px] text-[var(--text-muted)] mb-1">
-              Consumo / PC (Watts)
+              Draw / Node (Watts)
             </span>
             <input
               type="number"
@@ -118,7 +118,7 @@ export function CostsAndFarmPanel({
           </div>
           <div>
             <span className="block text-[10px] text-[var(--text-muted)] mb-1">
-              Tarifa por kWh ({cost.currency})
+              Rate per kWh ({cost.currency})
             </span>
             <input
               type="number"
@@ -135,18 +135,18 @@ export function CostsAndFarmPanel({
 
         <div className="grid grid-cols-2 gap-2 pt-1">
           <div className="rounded-xl bg-black/25 p-2.5">
-            <span className="block text-[10px] text-[var(--text-muted)]">Render actual</span>
+            <span className="block text-[10px] text-[var(--text-muted)]">Current shot</span>
             <div className="text-sm font-bold tabular-nums text-white mt-0.5">
               {formatCurrency(localElec.totalCost, cost.currency)}
             </div>
             <span className="text-[10px] text-[var(--text-secondary)] tabular-nums">
-              {localElec.totalKwh.toFixed(2)} kWh ({machines} {machines === 1 ? 'PC' : 'PCs'})
+              {localElec.totalKwh.toFixed(2)} kWh ({machines} {machines === 1 ? 'node' : 'nodes'})
             </span>
           </div>
 
           <div className="rounded-xl bg-black/25 p-2.5">
             <span className="block text-[10px] text-[var(--text-muted)]">
-              Cola completa ({queueSummary.activeCount})
+              Full queue ({queueSummary.activeCount})
             </span>
             <div className="text-sm font-bold tabular-nums text-[#F7B287] mt-0.5">
               {formatCurrency(queueSummary.totalElectricityCost, cost.currency)}
@@ -166,7 +166,7 @@ export function CostsAndFarmPanel({
             <span>Local vs. Render Farm</span>
           </div>
           <span className="rounded-full bg-[#2B644B] px-2 py-0.5 text-[10px] font-semibold text-white">
-            {cost.farmNodes} nodos · {cost.farmNodeSpeedMultiplier}×
+            {cost.farmNodes} nodes · {cost.farmNodeSpeedMultiplier}×
           </span>
         </div>
 
@@ -197,8 +197,8 @@ export function CostsAndFarmPanel({
 
         <div>
           <div className="flex justify-between text-[10px] text-[var(--text-secondary)] mb-1">
-            <span>Cantidad de Nodos en Farm</span>
-            <span className="font-bold tabular-nums">{cost.farmNodes} nodos</span>
+            <span>Cloud Farm Nodes</span>
+            <span className="font-bold tabular-nums">{cost.farmNodes} nodes</span>
           </div>
           <input
             type="range"
@@ -213,20 +213,20 @@ export function CostsAndFarmPanel({
 
         <div className="grid grid-cols-3 gap-2">
           <div>
-            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Velocidad/nodo</span>
+            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Node Speed</span>
             <select
               value={cost.farmNodeSpeedMultiplier}
               onChange={(e) => onUpdateCost({ farmNodeSpeedMultiplier: Number(e.target.value) })}
               className="pine-input w-full rounded-xl px-2 py-1.5 text-xs tabular-nums"
             >
-              <option value={1} className="bg-[#184733]">1× (Igual)</option>
+              <option value={1} className="bg-[#184733]">1× (Same)</option>
               <option value={1.5} className="bg-[#184733]">1.5×</option>
               <option value={2} className="bg-[#184733]">2× (Pro)</option>
               <option value={4} className="bg-[#184733]">4× (Multi-GPU)</option>
             </select>
           </div>
           <div>
-            <span className="block text-[10px] text-[var(--text-muted)] mb-1">$/nodo-hora</span>
+            <span className="block text-[10px] text-[var(--text-muted)] mb-1">$/node-hr</span>
             <input
               type="number"
               min={0}
@@ -259,13 +259,13 @@ export function CostsAndFarmPanel({
           <div className="rounded-xl bg-black/25 p-2.5 border border-white/8">
             <div className="flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
               <Cpu className="w-3 h-3" />
-              <span>Tu Equipo ({machines})</span>
+              <span>Your Rig ({machines})</span>
             </div>
             <div className="text-sm font-bold tabular-nums text-white mt-1">
               {formatDuration(renderResult.totalSeconds)}
             </div>
             <div className="text-[11px] text-[var(--text-secondary)] tabular-nums">
-              {formatCurrency(localElec.totalCost, cost.currency)} luz
+              {formatCurrency(localElec.totalCost, cost.currency)} power
             </div>
           </div>
 

@@ -1,63 +1,63 @@
-# PineRender — Render Time Calculator (Web App + Extensión Chrome)
+# PineRender — Render Time Calculator (Web App + Chrome Extension)
 
-Calculadora de tiempos de render 3D/VFX inspirada en la estética **Braun Pine × Apple Frost Glass**, compilada desde un único código base como **Web App instalable (PWA)** y **Extensión de Google Chrome (Manifest V3: Popup + Side Panel)**.
+A 3D/VFX render time calculator inspired by a **Braun Pine × Apple Frost Glass** aesthetic, built from a single codebase as both an installable **Web App (PWA)** and a **Google Chrome Extension (Manifest V3: Popup + Side Panel)**.
 
-👉 **[Probar en vivo (Web App / PWA)](https://joelbastonelopez.github.io/Render_Calculator/)**
+👉 **[Try it Live (Web App / PWA)](https://joelbastonelopez.github.io/Render_Calculator/)**
 
-![PineRender — Calculadora de Render](docs/preview.png)
+![PineRender — Render Time Calculator](docs/preview.png)
 
-## Funcionalidades
+## Features
 
-- **Cálculo en tiempo real** con display LCD tabular, hora exacta de finalización (ETA) y margen de seguridad (`Exacto`, `+10%`, `+15%`).
-- **Cola de Renders Acumulada**: guardá múltiples planos/escenas, reordenalos, activalos o pausarlos, visualizá la línea de tiempo proporcional, la hora de fin encadenada y exportá/copiá un resumen listo para WhatsApp o Slack.
-- **Modo Deadline (Inverso)**: ingresá tu fecha y hora límite para saber si llegás a la entrega, cuál es el tiempo máximo permitido por frame y cuántas máquinas necesitarías.
-- **Conversor Duración ↔ Frames (FPS)** y rango de frames (`1001–1240`).
-- **Simulador What-If**: probá al instante cuánto cambia el tiempo al escalar resolución (`720p` a `8K`) o multiplicar samples (`0.25×` a `4×`).
-- **Consumo Eléctrico**: estimá kWh y costo total de luz según los Watts de tu equipo y tarifa local (`USD`, `ARS`, `EUR`, `MXN`, `CLP`).
-- **Comparador Local vs. Render Farm**: compará tiempo ahorrado y costo estimado frente a nodos en la nube (incluye presets como SheepIt o tarifas por nodo/hora).
-- **Estimador de Peso en Disco**: calculá GB aproximados para `PNG 8/16-bit`, `EXR 16-bit DWAA/ZIP`, `EXR 32-bit Multi-pass (AOVs)` y `MP4`, con alerta de umbral libre.
-- **Timer en Vivo + Notificación Chrome**: cuenta regresiva sincronizada; en Chrome muestra el tiempo restante en el badge del ícono y dispara una notificación nativa al finalizar (incluso con el popup cerrado).
-- **Layout Adaptativo**: modo bolsillo compacto en el Popup de Chrome / móvil y modo Studio de 2 columnas en Desktop Web App o Chrome Side Panel.
-
----
-
-## Cómo usarla en 1 click (Web App / PWA)
-
-1. Abrí **[https://joelbastonelopez.github.io/Render_Calculator/](https://joelbastonelopez.github.io/Render_Calculator/)** desde tu compu o celular.
-2. Si querés usarla como app de escritorio o móvil offline, tocá **Instalar app** en la barra de direcciones de Chrome/Edge (o en Safari iOS: **Compartir → Agregar a inicio**).
-
-> **Nota de deploy (solo la primera vez):** en el repositorio de GitHub, activá **Settings → Pages → Source: GitHub Actions**. Cada `git push` a `main` corre los tests y publica automáticamente con `.github/workflows/deploy.yml`.
+- **Real-Time LCD Calculation**: tabular numerals, live finish ETA, and safety overhead toggles (`Exact`, `+10%`, `+15%`).
+- **Cumulative Render Queue**: stack multiple shots/scenes, reorder, enable/pause individual items, inspect the proportional timeline bar and chained ETAs, import/export JSON, and copy formatted summaries for Slack/WhatsApp.
+- **Reverse Deadline Mode**: enter a target delivery date/time to check whether you're on track, see the maximum allowed time per frame, and calculate how many render nodes you need (with one-click apply).
+- **Duration ↔ Frames (FPS) Converter**: switch seamlessly between frame count, frame range (`1001–1240`), or duration × FPS (`24 / 25 / 30 / 60`).
+- **What-If Simulator**: preview how scaling resolution (`720p` to `8K`) or multiplying samples (`0.25×` to `4×`) impacts render duration with live `+/-` deltas.
+- **Local Power Cost Estimator**: estimate kWh usage and electricity cost based on per-node wattage and local utility rate (`USD`, `ARS`, `EUR`, `MXN`, `CLP`).
+- **Local vs. Render Farm Comparator**: compare render time saved and estimated cloud spend across node counts and hourly rates (includes presets such as free SheepIt).
+- **Disk Storage Estimator**: estimate per-frame MB and total GB for `PNG 8/16-bit`, `EXR 16-bit DWAA/ZIP`, `EXR 32-bit Multi-pass (AOVs)`, and `MP4`, with a configurable free-space warning threshold.
+- **Live Countdown Timer + Notifications**: run a synced countdown from the current shot or entire queue; in Chrome, displays remaining time on the extension badge and triggers native `chrome.notifications` via `chrome.alarms` even when the popup is closed.
+- **Adaptive Layout**: pocket-sized 5-tab dock in the Chrome Popup / mobile view, and a 2-column Studio layout on Desktop Web App or Chrome Side Panel.
 
 ---
 
-## Desarrollo, Tests y Compilación local
+## Use in 1 Click (Web App / PWA)
 
-Requisitos: **Node.js 20+** y **npm**.
+1. Open **[https://joelbastonelopez.github.io/Render_Calculator/](https://joelbastonelopez.github.io/Render_Calculator/)** on desktop or mobile.
+2. To install it as a standalone offline app, click **Install app** in the Chrome/Edge address bar (or **Share → Add to Home Screen** on iOS Safari).
+
+> **GitHub Pages setup (one-time):** in your repository settings on GitHub, go to **Settings → Pages → Source** and select **GitHub Actions**. Every `git push` to `main` runs tests and deploys automatically via `.github/workflows/deploy.yml`.
+
+---
+
+## Local Development, Tests & Build
+
+Requirements: **Node.js 20+** and **npm**.
 
 ```bash
-# 1. Instalar dependencias
+# 1. Install dependencies
 npm install
 
-# 2. Correr en modo desarrollo (Web App)
+# 2. Start dev server (Web App)
 npm run dev
 
-# 3. Ejecutar tests unitarios
+# 3. Run unit tests
 npm test
 
-# 4. Generar iconos, validar TypeScript y compilar Web App + Extensión Chrome
+# 4. Generate icons, type-check, and build Web App + Chrome Extension
 npm run build
 ```
 
-Al ejecutar `npm run build`, se generan dos carpetas listas para usar:
+Running `npm run build` outputs two production folders:
 - `dist-web/` → **Web App (PWA)**
-- `dist-extension/` → **Extensión de Chrome (Manifest V3)**
+- `dist-extension/` → **Chrome Extension (Manifest V3)**
 
-*(El script clásico en Python/Tkinter `RenderCalculadoraKyle.py` se mantiene intacto en la raíz como referencia original.)*
+*(The original Python/Tkinter script `RenderCalculadoraKyle.py` is kept intact in the repository root as legacy reference.)*
 
 ---
 
-## Cómo instalar la Extensión en Google Chrome
+## Install the Chrome Extension Locally
 
-1. Ejecutá `npm run build` (o `npm run build:ext`).
-2. Abrí Google Chrome y entrá a `chrome://extensions`.
-3. Activá **Modo de desarrollador** (esquina superior derecha), tocá **Cargar descomprimida** y seleccioná la carpeta `dist-extension/` dentro de este repositorio.
+1. Run `npm run build` (or `npm run build:ext`).
+2. Open Chrome and navigate to `chrome://extensions`.
+3. Enable **Developer mode** (top-right), click **Load unpacked**, and select the `dist-extension/` folder.

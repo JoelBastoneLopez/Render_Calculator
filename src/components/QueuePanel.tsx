@@ -62,10 +62,10 @@ export function QueuePanel({
   const handleCopyQueueSummary = () => {
     click();
     const lines = [
-      `PineRender · Cola (${queueSummary.activeCount} activos)`,
-      `Tiempo Total: ${formatDuration(queueSummary.totalSeconds)}`,
-      `Fin Estimado: ${formatEta(queueSummary.finalFinishTimestamp, nowMs)}`,
-      `Frames: ${queueSummary.totalFrames} · Disco: ${formatStorage(queueSummary.totalDiskGb)} · Luz: ${formatCurrency(queueSummary.totalElectricityCost, currency)}`,
+      `PineRender · Queue (${queueSummary.activeCount} active)`,
+      `Total Time: ${formatDuration(queueSummary.totalSeconds)}`,
+      `Estimated Finish: ${formatEta(queueSummary.finalFinishTimestamp, nowMs)}`,
+      `Frames: ${queueSummary.totalFrames} · Disk: ${formatStorage(queueSummary.totalDiskGb)} · Power: ${formatCurrency(queueSummary.totalElectricityCost, currency)}`,
       '---',
       ...queueSummary.chainedItems
         .filter((item) => item.enabled)
@@ -87,7 +87,7 @@ export function QueuePanel({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `pinerender-cola-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `pinerender-queue-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -114,23 +114,23 @@ export function QueuePanel({
         <div className="flex items-start justify-between gap-2">
           <div>
             <span className="text-[10px] font-semibold tracking-wider uppercase text-[var(--text-muted)]">
-              Cola Acumulada ({queueSummary.activeCount}/{queueSummary.totalCount})
+              Render Queue ({queueSummary.activeCount}/{queueSummary.totalCount})
             </span>
             <div className="text-2xl font-bold tabular-display text-white mt-0.5">
               {formatDuration(queueSummary.totalSeconds)}
             </div>
             <div className="text-xs text-[var(--text-secondary)] mt-0.5">
               {queueSummary.activeCount > 0
-                ? `Fin encadenado: ${formatEta(queueSummary.finalFinishTimestamp, nowMs)}`
-                : 'Agrega renders desde la calculadora'}
+                ? `Chained ETA: ${formatEta(queueSummary.finalFinishTimestamp, nowMs)}`
+                : 'Add shots from the calculator'}
             </div>
           </div>
 
           <div className="text-right text-[11px] tabular-nums text-[var(--text-secondary)] space-y-0.5">
-            <div>{queueSummary.totalFrames.toLocaleString('es-AR')} frames</div>
+            <div>{queueSummary.totalFrames.toLocaleString('en-US')} frames</div>
             <div>{formatStorage(queueSummary.totalDiskGb)}</div>
             <div className="font-semibold text-[#F7B287]">
-              {formatCurrency(queueSummary.totalElectricityCost, currency)} luz
+              {formatCurrency(queueSummary.totalElectricityCost, currency)} power
             </div>
           </div>
         </div>
@@ -171,7 +171,7 @@ export function QueuePanel({
             className="tactile-orange disabled:opacity-40 rounded-xl px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1"
           >
             <Play className="w-3 h-3 fill-current" />
-            <span>Timer Cola</span>
+            <span>Queue Timer</span>
           </button>
 
           <button
@@ -181,14 +181,14 @@ export function QueuePanel({
             className="tactile-key disabled:opacity-40 rounded-xl px-2.5 py-1.5 text-[11px] font-semibold inline-flex items-center gap-1"
           >
             {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-            <span>{copied ? 'Copiado' : 'Resumen'}</span>
+            <span>{copied ? 'Copied' : 'Summary'}</span>
           </button>
 
           <button
             type="button"
             disabled={queueSummary.totalCount === 0}
             onClick={handleExportJson}
-            title="Exportar cola JSON"
+            title="Export queue JSON"
             className="tactile-key disabled:opacity-40 rounded-xl p-1.5"
           >
             <Download className="w-3.5 h-3.5" />
@@ -197,7 +197,7 @@ export function QueuePanel({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            title="Importar cola JSON"
+            title="Import queue JSON"
             className="tactile-key rounded-xl p-1.5"
           >
             <Upload className="w-3.5 h-3.5" />
@@ -224,7 +224,7 @@ export function QueuePanel({
               className="ml-auto text-[11px] text-white/60 hover:text-[#ff9c70] inline-flex items-center gap-1 px-1.5 py-1"
             >
               <Trash2 className="w-3 h-3" />
-              <span>Limpiar</span>
+              <span>Clear</span>
             </button>
           )}
         </div>
@@ -233,8 +233,8 @@ export function QueuePanel({
       {/* Queue List */}
       {queueSummary.totalCount === 0 ? (
         <div className="frost-card rounded-2xl p-6 text-center text-xs text-[var(--text-muted)]">
-          Todavía no hay renders en la cola. Configura un plano y toca{' '}
-          <strong className="text-white">+ Agregar a Cola</strong> para sumar tiempos y ver el fin encadenado.
+          Your render queue is empty. Configure a shot and press{' '}
+          <strong className="text-white">+ Add to Queue</strong> to sum durations and view chained ETAs.
         </div>
       ) : (
         <div className="space-y-2">
@@ -274,7 +274,7 @@ export function QueuePanel({
                         click();
                         onToggleItem(item.id);
                       }}
-                      title={item.enabled ? 'Pausar en cola' : 'Incluir en cola'}
+                      title={item.enabled ? 'Exclude from queue' : 'Include in queue'}
                       className={`rounded-lg p-1 text-[10px] transition ${
                         item.enabled
                           ? 'bg-[#2B644B] text-white'
@@ -292,7 +292,7 @@ export function QueuePanel({
                         onMoveItem(item.id, -1);
                       }}
                       className="tactile-key disabled:opacity-30 rounded-lg p-1"
-                      title="Subir"
+                      title="Move up"
                     >
                       <ArrowUp className="w-3 h-3" />
                     </button>
@@ -304,7 +304,7 @@ export function QueuePanel({
                         onMoveItem(item.id, 1);
                       }}
                       className="tactile-key disabled:opacity-30 rounded-lg p-1"
-                      title="Bajar"
+                      title="Move down"
                     >
                       <ArrowDown className="w-3 h-3" />
                     </button>
@@ -326,7 +326,7 @@ export function QueuePanel({
 
                   {item.enabled && (
                     <span className="text-[10px] text-[#F7B287] font-medium tabular-nums">
-                      Termina: {formatEta(item.chainedFinishTimestamp, nowMs)}
+                      Finishes: {formatEta(item.chainedFinishTimestamp, nowMs)}
                     </span>
                   )}
                 </div>
@@ -340,7 +340,7 @@ export function QueuePanel({
                     }}
                     className="tactile-key rounded-lg px-2 py-1 font-medium"
                   >
-                    Cargar en Calc
+                    Load in Calc
                   </button>
                   <button
                     type="button"
@@ -350,7 +350,7 @@ export function QueuePanel({
                     }}
                     className="tactile-key rounded-lg px-2 py-1 font-medium"
                   >
-                    Duplicar
+                    Duplicate
                   </button>
                   <button
                     type="button"
@@ -360,7 +360,7 @@ export function QueuePanel({
                     }}
                     className="ml-auto text-white/55 hover:text-[#ff9c70] px-2 py-1"
                   >
-                    Eliminar
+                    Delete
                   </button>
                 </div>
               </motion.div>

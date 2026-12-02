@@ -3,7 +3,7 @@
   "name": "PineRender — Render Time Calculator",
   "short_name": "PineRender",
   "version": "2.0.0",
-  "description": "Calculadora de tiempos de render con cola acumulada, modo deadline, simulador what-if, costos eléctricos, comparador de render farm, peso en disco y timer en vivo.",
+  "description": "3D/VFX render time calculator with cumulative queue, deadline mode, what-if simulator, power cost, render farm comparison, disk estimator, and live timer.",
   "permissions": [
     "storage",
     "alarms",
@@ -11,7 +11,7 @@
     "sidePanel"
   ],
   "action": {
-    "default_title": "PineRender — Calculadora de Render",
+    "default_title": "PineRender — Render Time Calculator",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

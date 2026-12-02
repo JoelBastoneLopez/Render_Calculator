@@ -1,7 +1,7 @@
 {
   "name": "PineRender — Render Time Calculator",
   "short_name": "PineRender",
-  "description": "Calculadora de tiempos de render 3D/VFX con cola acumulada, deadline, simulador what-if, costos y timer.",
+  "description": "3D/VFX render time calculator with cumulative queue, deadline mode, what-if simulator, costs, and live timer.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

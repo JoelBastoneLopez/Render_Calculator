@@ -55,12 +55,12 @@ interface CalculatorChassisProps {
 
 const FRAME_MODES: { id: FrameInputMode; label: string }[] = [
   { id: 'count', label: 'Frames' },
-  { id: 'range', label: 'Rango' },
-  { id: 'duration', label: 'Duración×FPS' },
+  { id: 'range', label: 'Range' },
+  { id: 'duration', label: 'Duration×FPS' },
 ];
 
 const TIME_UNITS: { id: TimeUnit; label: string }[] = [
-  { id: 'sec', label: 'seg' },
+  { id: 'sec', label: 'sec' },
   { id: 'min', label: 'min' },
   { id: 'hr', label: 'hr' },
 ];
@@ -98,8 +98,7 @@ export function CalculatorChassis({
   };
 
   const stepNumber = (current: number, delta: number, min: number, step = 1) => {
-    const next = Math.max(min, Number((current + delta * step).toFixed(2)));
-    return next;
+    return Math.max(min, Number((current + delta * step).toFixed(2)));
   };
 
   const applyDeadlineOffsetHours = (hours: number) => {
@@ -112,7 +111,7 @@ export function CalculatorChassis({
 
   return (
     <section
-      aria-label="Calculadora de Render"
+      aria-label="Render Time Calculator"
       className={`pine-chassis rounded-[26px] flex flex-col ${
         compact ? 'p-3.5 gap-2.5' : 'p-4.5 gap-3.5'
       }`}
@@ -134,7 +133,7 @@ export function CalculatorChassis({
                 click();
                 onOpenSidePanel();
               }}
-              title="Abrir en Side Panel"
+              title="Open in Side Panel"
               className="tactile-key rounded-full px-2.5 py-1 text-[10px] font-medium inline-flex items-center gap-1"
             >
               <PanelRightOpen className="w-3 h-3" />
@@ -145,7 +144,7 @@ export function CalculatorChassis({
           <button
             type="button"
             onClick={onToggleSound}
-            title={soundEnabled ? 'Silenciar teclas' : 'Activar sonido táctil'}
+            title={soundEnabled ? 'Mute key clicks' : 'Enable tactile sound'}
             className="tactile-key w-7 h-7 rounded-full inline-flex items-center justify-center"
           >
             {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5 opacity-60" />}
@@ -157,7 +156,7 @@ export function CalculatorChassis({
               click(true);
               onReset();
             }}
-            title="ON / AC — Reiniciar calculadora"
+            title="ON / AC — Reset calculator"
             className="tactile-orange rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase inline-flex items-center gap-1"
           >
             <RotateCcw className="w-2.5 h-2.5" />
@@ -184,8 +183,8 @@ export function CalculatorChassis({
           type="text"
           value={calculator.name}
           onChange={(e) => onUpdateCalculator({ name: e.target.value })}
-          placeholder="Nombre del plano / escena..."
-          aria-label="Nombre de la escena"
+          placeholder="Shot or scene name..."
+          aria-label="Shot or scene name"
           className="pine-input w-full rounded-xl px-3 py-1.5 text-xs font-medium"
         />
       </div>
@@ -195,7 +194,7 @@ export function CalculatorChassis({
         <div className="flex items-center justify-between">
           <label className="text-[11px] font-medium text-[var(--text-secondary)] inline-flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 text-[var(--accent-orange)]" />
-            <span>Tiempo por frame</span>
+            <span>Time per frame</span>
           </label>
 
           {/* Overhead Margin Chips */}
@@ -214,7 +213,7 @@ export function CalculatorChassis({
                     : 'bg-white/8 text-[var(--text-muted)] hover:text-white'
                 }`}
               >
-                {pct === 0 ? 'Exacto' : `+${pct}%`}
+                {pct === 0 ? 'Exact' : `+${pct}%`}
               </button>
             ))}
           </div>
@@ -234,7 +233,7 @@ export function CalculatorChassis({
                 ),
               });
             }}
-            aria-label="Reducir tiempo por frame"
+            aria-label="Decrease time per frame"
             className="tactile-key w-8 h-8 rounded-full flex-shrink-0 inline-flex items-center justify-center"
           >
             <Minus className="w-3.5 h-3.5" />
@@ -248,7 +247,7 @@ export function CalculatorChassis({
             onChange={(e) =>
               onUpdateCalculator({ timePerFrame: Math.max(0, Number(e.target.value) || 0) })
             }
-            aria-label="Valor de tiempo por frame"
+            aria-label="Time per frame value"
             className="pine-input w-full rounded-xl px-2.5 py-1.5 text-sm font-semibold tabular-nums text-center"
           />
 
@@ -265,7 +264,7 @@ export function CalculatorChassis({
                 ),
               });
             }}
-            aria-label="Aumentar tiempo por frame"
+            aria-label="Increase time per frame"
             className="tactile-key w-8 h-8 rounded-full flex-shrink-0 inline-flex items-center justify-center"
           >
             <Plus className="w-3.5 h-3.5" />
@@ -332,7 +331,7 @@ export function CalculatorChassis({
               onChange={(e) =>
                 onUpdateCalculator({ frameCount: Math.max(1, parseInt(e.target.value, 10) || 1) })
               }
-              aria-label="Cantidad de frames"
+              aria-label="Frame count"
               className="pine-input w-full rounded-xl px-3 py-1.5 text-sm font-semibold tabular-nums"
             />
             {[1, 120, 240, 600].map((preset) => (
@@ -356,7 +355,7 @@ export function CalculatorChassis({
         {calculator.frameMode === 'range' && (
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <span className="block text-[10px] text-[var(--text-muted)] mb-0.5">Frame Inicio</span>
+              <span className="block text-[10px] text-[var(--text-muted)] mb-0.5">Start Frame</span>
               <input
                 type="number"
                 value={calculator.frameStart}
@@ -368,7 +367,7 @@ export function CalculatorChassis({
             </div>
             <div>
               <span className="block text-[10px] text-[var(--text-muted)] mb-0.5">
-                Frame Fin ({renderResult.effectiveFrames} f)
+                End Frame ({renderResult.effectiveFrames} f)
               </span>
               <input
                 type="number"
@@ -386,7 +385,7 @@ export function CalculatorChassis({
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <div className="flex-1">
-                <span className="block text-[10px] text-[var(--text-muted)] mb-0.5">Duración (seg)</span>
+                <span className="block text-[10px] text-[var(--text-muted)] mb-0.5">Duration (sec)</span>
                 <input
                   type="number"
                   min={0.1}
@@ -431,7 +430,7 @@ export function CalculatorChassis({
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-medium text-[var(--text-secondary)] inline-flex items-center gap-1">
               <Cpu className="w-3.5 h-3.5 text-[var(--accent-orange)]" />
-              <span>Máquinas</span>
+              <span>Nodes</span>
             </span>
             <div className="flex gap-1">
               {MACHINE_PRESETS.map((m) => (
@@ -461,7 +460,7 @@ export function CalculatorChassis({
                 click();
                 onUpdateCalculator({ machines: Math.max(1, calculator.machines - 1) });
               }}
-              aria-label="Menos máquinas"
+              aria-label="Decrease machines"
               className="tactile-key w-7 h-7 rounded-full flex-shrink-0 inline-flex items-center justify-center"
             >
               <Minus className="w-3 h-3" />
@@ -474,7 +473,7 @@ export function CalculatorChassis({
               onChange={(e) =>
                 onUpdateCalculator({ machines: Math.max(1, parseInt(e.target.value, 10) || 1) })
               }
-              aria-label="Número de máquinas"
+              aria-label="Number of machines"
               className="pine-input w-full rounded-xl px-2 py-1 text-xs font-semibold tabular-nums text-center"
             />
             <button
@@ -483,7 +482,7 @@ export function CalculatorChassis({
                 click();
                 onUpdateCalculator({ machines: calculator.machines + 1 });
               }}
-              aria-label="Más máquinas"
+              aria-label="Increase machines"
               className="tactile-key w-7 h-7 rounded-full flex-shrink-0 inline-flex items-center justify-center"
             >
               <Plus className="w-3 h-3" />
@@ -493,7 +492,7 @@ export function CalculatorChassis({
 
         <div className="frost-card rounded-2xl p-2.5 space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-medium text-[var(--text-secondary)]">Inicio</span>
+            <span className="text-[11px] font-medium text-[var(--text-secondary)]">Start</span>
             <div className="flex rounded-full bg-black/25 p-0.5">
               <button
                 type="button"
@@ -507,7 +506,7 @@ export function CalculatorChassis({
                     : 'text-[var(--text-muted)]'
                 }`}
               >
-                Ahora
+                Now
               </button>
               <button
                 type="button"
@@ -521,18 +520,19 @@ export function CalculatorChassis({
                     : 'text-[var(--text-muted)]'
                 }`}
               >
-                Fijo
+                Custom
               </button>
             </div>
           </div>
 
           {calculator.startMode === 'now' ? (
             <div className="pine-input rounded-xl px-2.5 py-1.5 text-[11px] font-medium tabular-nums text-[var(--text-secondary)] truncate">
-              {new Date(nowMs).toLocaleTimeString('es-AR', {
+              {new Date(nowMs).toLocaleTimeString('en-US', {
                 hour: '2-digit',
                 minute: '2-digit',
+                hour12: false,
               })}{' '}
-              · En vivo
+              · Live
             </div>
           ) : (
             <input
@@ -583,9 +583,9 @@ export function CalculatorChassis({
           <span className="text-[10px] opacity-80">
             {deadline.enabled && deadlineResult
               ? deadlineResult.onTrack
-                ? 'A tiempo'
-                : `${deadlineResult.requiredMachines} PCs`
-              : 'Entrega'}
+                ? 'On track'
+                : `${deadlineResult.requiredMachines} nodes`
+              : 'Target ETA'}
           </span>
         </button>
       </div>
@@ -604,7 +604,7 @@ export function CalculatorChassis({
             <div className="frost-card rounded-2xl p-3 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-white">
-                  Simulador What-If (Resolución y Samples)
+                  What-If Simulator (Resolution & Samples)
                 </span>
                 <button
                   type="button"
@@ -618,13 +618,13 @@ export function CalculatorChassis({
                       : 'bg-white/10 text-[var(--text-secondary)]'
                   }`}
                 >
-                  {calculator.whatIfEnabled ? 'Activo' : 'Activar'}
+                  {calculator.whatIfEnabled ? 'Active' : 'Enable'}
                 </button>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <span className="block text-[10px] text-[var(--text-muted)] mb-1">Base actual</span>
+                  <span className="block text-[10px] text-[var(--text-muted)] mb-1">Base Res</span>
                   <select
                     value={calculator.baseResolution}
                     onChange={(e) =>
@@ -643,7 +643,7 @@ export function CalculatorChassis({
                   </select>
                 </div>
                 <div>
-                  <span className="block text-[10px] text-[var(--text-muted)] mb-1">Simular a</span>
+                  <span className="block text-[10px] text-[var(--text-muted)] mb-1">Target Res</span>
                   <select
                     value={calculator.targetResolution}
                     onChange={(e) =>
@@ -665,7 +665,7 @@ export function CalculatorChassis({
 
               <div>
                 <div className="flex items-center justify-between text-[10px] text-[var(--text-secondary)] mb-1">
-                  <span>Multiplicador de Samples</span>
+                  <span>Sample Multiplier</span>
                   <span className="font-bold tabular-nums">{calculator.sampleMultiplier.toFixed(2)}×</span>
                 </div>
                 <input
@@ -714,7 +714,7 @@ export function CalculatorChassis({
             <div className="frost-card rounded-2xl p-3 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-white">
-                  Modo Inverso · ¿Llego a la entrega?
+                  Reverse Mode · Will I hit the deadline?
                 </span>
                 <button
                   type="button"
@@ -728,7 +728,7 @@ export function CalculatorChassis({
                       : 'bg-white/10 text-[var(--text-secondary)]'
                   }`}
                 >
-                  {deadline.enabled ? 'Activo' : 'Activar'}
+                  {deadline.enabled ? 'Active' : 'Enable'}
                 </button>
               </div>
 
@@ -765,7 +765,7 @@ export function CalculatorChassis({
                 <div className="grid grid-cols-2 gap-2 pt-1 text-[11px]">
                   <div className="rounded-xl bg-black/25 p-2">
                     <span className="block text-[10px] text-[var(--text-muted)]">
-                      Máx. por frame
+                      Max time / frame
                     </span>
                     <span className="font-bold tabular-nums text-white">
                       {formatDuration(deadlineResult.maxSecondsPerFrame)}
@@ -774,12 +774,12 @@ export function CalculatorChassis({
                   <div className="rounded-xl bg-black/25 p-2 flex items-center justify-between gap-1">
                     <div>
                       <span className="block text-[10px] text-[var(--text-muted)]">
-                        PCs necesarias
+                        Nodes needed
                       </span>
                       <span className="font-bold tabular-nums text-white">
                         {Number.isFinite(deadlineResult.requiredMachines)
-                          ? `${deadlineResult.requiredMachines} PCs`
-                          : 'Imposible'}
+                          ? `${deadlineResult.requiredMachines} nodes`
+                          : 'Impossible'}
                       </span>
                     </div>
                     {Number.isFinite(deadlineResult.requiredMachines) &&
@@ -792,7 +792,7 @@ export function CalculatorChassis({
                           }}
                           className="tactile-orange rounded-lg px-1.5 py-1 text-[9px] font-bold"
                         >
-                          Usar
+                          Apply
                         </button>
                       )}
                   </div>
@@ -814,7 +814,7 @@ export function CalculatorChassis({
           className="tactile-orange col-span-3 rounded-2xl py-2.5 px-3 text-xs font-bold tracking-wide inline-flex items-center justify-center gap-1.5"
         >
           <Layers className="w-4 h-4" />
-          <span>+ Agregar a Cola</span>
+          <span>+ Add to Queue</span>
         </button>
 
         <button

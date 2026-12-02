@@ -54,11 +54,11 @@ export function LiveTimerPanel({
       <div className="frost-card rounded-2xl p-4 flex flex-col items-center text-center space-y-3">
         <div className="flex items-center justify-between w-full text-[11px]">
           <span className="font-semibold text-[var(--text-secondary)] truncate max-w-[70%]">
-            {timer.status === 'idle' ? 'Timer listo' : timer.label}
+            {timer.status === 'idle' ? 'Timer ready' : timer.label}
           </span>
           <span className="inline-flex items-center gap-1 rounded-full bg-black/25 px-2 py-0.5 text-[10px] text-[var(--text-secondary)]">
             <Bell className="w-3 h-3 text-[var(--accent-orange)]" />
-            <span>{isExtension ? 'Badge + Chrome Alert' : 'Notificación Web'}</span>
+            <span>{isExtension ? 'Badge + Chrome Alert' : 'Web Notification'}</span>
           </span>
         </div>
 
@@ -90,12 +90,12 @@ export function LiveTimerPanel({
           <div className="absolute inset-4 rounded-full lcd-well flex flex-col items-center justify-center px-2">
             <span className="text-[9px] font-bold uppercase tracking-wider text-[var(--lcd-ink-muted)]">
               {timer.status === 'running'
-                ? 'En curso'
+                ? 'Running'
                 : timer.status === 'paused'
-                  ? 'Pausado'
+                  ? 'Paused'
                   : timer.status === 'finished'
-                    ? '¡Listo!'
-                    : 'Sin iniciar'}
+                    ? 'Done!'
+                    : 'Standby'}
             </span>
             <span className="text-lg font-bold tabular-display text-[#151A14] mt-0.5">
               {formatCountdownClock(liveRemaining)}
@@ -108,7 +108,7 @@ export function LiveTimerPanel({
 
         {timer.status === 'running' && timer.endTimestamp && (
           <div className="text-xs text-[var(--text-secondary)]">
-            Alarma programada: <strong className="text-white">{formatEta(timer.endTimestamp, nowMs)}</strong>
+            Alert scheduled for <strong className="text-white">{formatEta(timer.endTimestamp, nowMs)}</strong>
           </div>
         )}
 
@@ -121,7 +121,7 @@ export function LiveTimerPanel({
                 disabled={currentCalcSeconds <= 0}
                 onClick={() => {
                   click(true);
-                  onStartTimer(currentCalcSeconds, currentCalcName || 'Render Actual');
+                  onStartTimer(currentCalcSeconds, currentCalcName || 'Current Render');
                 }}
                 className="tactile-orange disabled:opacity-40 flex-1 rounded-2xl py-2 px-3 text-xs font-bold inline-flex items-center justify-center gap-1.5"
               >
@@ -134,12 +134,12 @@ export function LiveTimerPanel({
                   type="button"
                   onClick={() => {
                     click(true);
-                    onStartTimer(queueSeconds, `Cola (${queueCount} planos)`);
+                    onStartTimer(queueSeconds, `Queue (${queueCount} shots)`);
                   }}
                   className="tactile-key flex-1 rounded-2xl py-2 px-3 text-xs font-semibold inline-flex items-center justify-center gap-1.5"
                 >
                   <Play className="w-3.5 h-3.5 text-[var(--accent-orange)] fill-current" />
-                  <span>Cola ({formatDuration(queueSeconds)})</span>
+                  <span>Queue ({formatDuration(queueSeconds)})</span>
                 </button>
               )}
             </>
@@ -155,7 +155,7 @@ export function LiveTimerPanel({
                   className="tactile-key flex-1 rounded-2xl py-2 px-3 text-xs font-semibold inline-flex items-center justify-center gap-1.5"
                 >
                   <Pause className="w-3.5 h-3.5" />
-                  <span>Pausar</span>
+                  <span>Pause</span>
                 </button>
               ) : (
                 <button
@@ -167,7 +167,7 @@ export function LiveTimerPanel({
                   className="tactile-orange flex-1 rounded-2xl py-2 px-3 text-xs font-bold inline-flex items-center justify-center gap-1.5"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>Reanudar</span>
+                  <span>Resume</span>
                 </button>
               )}
 
@@ -180,7 +180,7 @@ export function LiveTimerPanel({
                 className="tactile-key rounded-2xl py-2 px-3 text-xs font-semibold inline-flex items-center justify-center gap-1"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Detener</span>
+                <span>Stop</span>
               </button>
             </>
           )}
@@ -191,8 +191,8 @@ export function LiveTimerPanel({
       <div className="frost-card rounded-2xl p-3 flex items-center justify-between text-xs">
         <div className="text-[var(--text-secondary)]">
           {isExtension
-            ? 'El contador sigue activo aunque cierres el popup.'
-            : 'Al finalizar sonará un timbre y mostrará una notificación.'}
+            ? 'Countdown keeps running even if you close the popup.'
+            : 'Plays a soft bell chime and fires a notification on completion.'}
         </div>
         <button
           type="button"
@@ -200,7 +200,7 @@ export function LiveTimerPanel({
           className="tactile-key rounded-xl px-2.5 py-1.5 text-[11px] font-semibold inline-flex items-center gap-1 flex-shrink-0"
         >
           <Volume2 className="w-3.5 h-3.5 text-[var(--accent-orange)]" />
-          <span>Probar</span>
+          <span>Test</span>
         </button>
       </div>
     </div>

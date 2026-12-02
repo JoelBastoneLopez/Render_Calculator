@@ -70,19 +70,19 @@ export function StoragePanel({
           <div>
             <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
               <HardDrive className="w-4 h-4 text-[var(--accent-orange)]" />
-              <span>Estimador de Peso en Disco</span>
+              <span>Disk Storage Estimator</span>
             </div>
             <div className="text-2xl font-bold tabular-display text-white mt-1">
               {formatStorage(disk.totalGb)}
             </div>
             <div className="text-[11px] text-[var(--text-secondary)] tabular-nums">
-              {disk.mbPerFrame.toFixed(2)} MB/frame · {frames.toLocaleString('es-AR')} frames
+              {disk.mbPerFrame.toFixed(2)} MB/frame · {frames.toLocaleString('en-US')} frames
             </div>
           </div>
 
           {queueSummary.activeCount > 0 && (
             <div className="text-right">
-              <span className="text-[10px] text-[var(--text-muted)] block">Cola completa</span>
+              <span className="text-[10px] text-[var(--text-muted)] block">Full queue</span>
               <span className="text-sm font-bold text-[#F7B287] tabular-nums">
                 {formatStorage(queueSummary.totalDiskGb)}
               </span>
@@ -93,7 +93,7 @@ export function StoragePanel({
         {/* Visual Storage Meter */}
         <div className="space-y-1">
           <div className="flex justify-between text-[10px] text-[var(--text-muted)]">
-            <span>Uso vs umbral libre ({storage.freeSpaceWarningGb} GB)</span>
+            <span>Usage vs free-space limit ({storage.freeSpaceWarningGb} GB)</span>
             <span className="tabular-nums">{usagePercent.toFixed(0)}%</span>
           </div>
           <div className="h-2.5 w-full rounded-full bg-black/35 overflow-hidden p-0.5">
@@ -110,7 +110,7 @@ export function StoragePanel({
           <div className="rounded-xl bg-[#F26A21]/20 border border-[#F26A21]/45 px-3 py-2 text-[11px] text-[#FFE0CC] flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-[#F26A21] flex-shrink-0" />
             <span>
-              Atención: la secuencia supera tu umbral libre de {storage.freeSpaceWarningGb} GB. Considerá usar EXR DWAA o limpiar disco.
+              Warning: sequence exceeds your {storage.freeSpaceWarningGb} GB threshold. Consider EXR DWAA or freeing disk space.
             </span>
           </div>
         )}
@@ -120,7 +120,7 @@ export function StoragePanel({
       <div className="frost-card rounded-2xl p-3.5 space-y-3">
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Resolución</span>
+            <span className="block text-[10px] text-[var(--text-muted)] mb-1">Resolution</span>
             <select
               value={resolution}
               onChange={(e) => onChangeResolution(e.target.value as ResolutionKey)}
@@ -135,7 +135,7 @@ export function StoragePanel({
           </div>
           <div>
             <span className="block text-[10px] text-[var(--text-muted)] mb-1">
-              Aviso disco libre (GB)
+              Free-space alert (GB)
             </span>
             <input
               type="number"
@@ -155,7 +155,7 @@ export function StoragePanel({
         {/* Format Picker */}
         <div>
           <span className="block text-[10px] text-[var(--text-muted)] mb-1.5">
-            Formato de Salida
+            Output Format
           </span>
           <div className="grid grid-cols-2 gap-1.5">
             {FORMAT_KEYS.map((fmtKey) => {
@@ -189,7 +189,7 @@ export function StoragePanel({
             <div className="flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5 text-[var(--accent-orange)]" />
               <div>
-                <div className="text-[11px] font-semibold text-white">Pases / AOVs en EXR</div>
+                <div className="text-[11px] font-semibold text-white">EXR AOV Passes</div>
                 <div className="text-[10px] text-[var(--text-muted)]">
                   Beauty, Z-Depth, Crypto, Diffuse...
                 </div>

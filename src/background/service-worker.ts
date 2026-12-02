@@ -81,8 +81,8 @@ async function completeTimer(): Promise<void> {
   chrome.notifications.create(`render-done-${Date.now()}`, {
     type: 'basic',
     iconUrl: 'icons/icon-128.png',
-    title: 'PineRender — ¡Render completado!',
-    message: `"${label}" finalizó su tiempo estimado.`,
+    title: 'PineRender — Render Complete!',
+    message: `"${label}" has finished its estimated render time.`,
     priority: 2,
   });
 }

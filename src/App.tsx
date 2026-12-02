@@ -169,8 +169,8 @@ export function App() {
   const handleCopyCurrentSummary = useCallback(() => {
     const text = [
       `${state.calculator.name || 'Render'} · ${formatDuration(renderResult.totalSeconds)}`,
-      `${renderResult.effectiveFrames} frames · ${state.calculator.machines} PC(s)`,
-      `Fin estimado: ${formatEta(renderResult.finishTimestamp, nowMs)}`,
+      `${renderResult.effectiveFrames} frames · ${state.calculator.machines} node(s)`,
+      `ETA: ${formatEta(renderResult.finishTimestamp, nowMs)}`,
     ].join(' | ');
     void navigator.clipboard?.writeText(text);
   }, [state.calculator, renderResult, nowMs]);
@@ -193,7 +193,7 @@ export function App() {
     const nextIndex = state.queue.length + 1;
     const item: QueueItem = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      name: state.calculator.name.trim() || `Plano #${nextIndex}`,
+      name: state.calculator.name.trim() || `Shot #${nextIndex}`,
       enabled: true,
       frames: renderResult.effectiveFrames,
       timePerFrameSec: renderResult.simulatedTimePerFrameSec,
@@ -223,22 +223,25 @@ export function App() {
     isWide,
   ]);
 
-  const startTimer = useCallback((seconds: number, label: string) => {
-    const rounded = Math.max(1, Math.round(seconds));
-    const timer: TimerState = {
-      status: 'running',
-      label,
-      totalSeconds: rounded,
-      remainingSeconds: rounded,
-      endTimestamp: Date.now() + rounded * 1000,
-    };
-    setState((prev) => ({ ...prev, timer }));
-    void syncTimerWithPlatform('TIMER_START', timer);
-    setStudioTab('timer');
-    if (viewMode === 'popup' || !isWide) {
-      setActiveTab('timer');
-    }
-  }, [viewMode, isWide]);
+  const startTimer = useCallback(
+    (seconds: number, label: string) => {
+      const rounded = Math.max(1, Math.round(seconds));
+      const timer: TimerState = {
+        status: 'running',
+        label,
+        totalSeconds: rounded,
+        remainingSeconds: rounded,
+        endTimestamp: Date.now() + rounded * 1000,
+      };
+      setState((prev) => ({ ...prev, timer }));
+      void syncTimerWithPlatform('TIMER_START', timer);
+      setStudioTab('timer');
+      if (viewMode === 'popup' || !isWide) {
+        setActiveTab('timer');
+      }
+    },
+    [viewMode, isWide],
+  );
 
   const pauseTimer = useCallback(() => {
     setState((prev) => {
@@ -284,10 +287,15 @@ export function App() {
   const useStudioSplit = viewMode !== 'popup' && isWide;
   const currentPanelTab = useStudioSplit ? studioTab : activeTab;
 
-  const panelTabs: { id: Exclude<TabKey, 'calc'>; label: string; icon: typeof Layers; badge?: number }[] = [
-    { id: 'queue', label: 'Cola', icon: Layers, badge: queueSummary.activeCount },
-    { id: 'costs', label: 'Luz & Farm', icon: Zap },
-    { id: 'storage', label: 'Disco', icon: HardDrive },
+  const panelTabs: {
+    id: Exclude<TabKey, 'calc'>;
+    label: string;
+    icon: typeof Layers;
+    badge?: number;
+  }[] = [
+    { id: 'queue', label: 'Queue', icon: Layers, badge: queueSummary.activeCount },
+    { id: 'costs', label: 'Power & Farm', icon: Zap },
+    { id: 'storage', label: 'Disk', icon: HardDrive },
     { id: 'timer', label: 'Timer', icon: Timer },
   ];
 
@@ -346,7 +354,7 @@ export function App() {
                 {
                   ...item,
                   id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-                  name: `${item.name} (copia)`,
+                  name: `${item.name} (copy)`,
                   createdAt: Date.now(),
                 },
               ],
@@ -372,7 +380,7 @@ export function App() {
             }))
           }
           onStartQueueTimer={() =>
-            startTimer(queueSummary.totalSeconds, `Cola (${queueSummary.activeCount} planos)`)
+            startTimer(queueSummary.totalSeconds, `Queue (${queueSummary.activeCount} shots)`)
           }
         />
       );
@@ -438,7 +446,7 @@ export function App() {
   if (!useStudioSplit) {
     const mobileTabs: { id: TabKey; label: string; icon: typeof Calculator; badge?: number }[] = [
       { id: 'calc', label: 'Calc', icon: Calculator },
-      ...panelTabs,
+      ...panelTabs.map((t) => (t.id === 'costs' ? { ...t, label: 'Costs' } : t)),
     ];
 
     return (
@@ -480,7 +488,7 @@ export function App() {
                   </span>
                   {state.timer.status === 'running' && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#F26A21]/25 px-2 py-0.5 text-[10px] font-bold text-[#FFD3B8]">
-                      Timer activo
+                      Timer active
                     </span>
                   )}
                 </div>
@@ -491,7 +499,7 @@ export function App() {
 
           {/* Translucent Frosted Bottom Navigation Dock */}
           <nav
-            aria-label="Navegación principal"
+            aria-label="Primary navigation"
             className="frost-panel rounded-2xl p-1 mt-1.5 grid grid-cols-5 gap-1 flex-shrink-0"
           >
             {mobileTabs.map((tab) => {
@@ -565,11 +573,11 @@ export function App() {
 
           {/* Right Column: Frost Glass Studio Tabs */}
           <section
-            aria-label="Estudio de Render"
+            aria-label="Render Studio"
             className="col-span-7 frost-panel rounded-[26px] p-4.5 flex flex-col min-h-[600px] max-h-[82vh]"
           >
             <nav
-              aria-label="Pestañas de estudio"
+              aria-label="Studio tabs"
               className="grid grid-cols-4 gap-1.5 rounded-2xl bg-black/25 p-1 border border-white/10 mb-4 flex-shrink-0"
             >
               {panelTabs.map((tab) => {

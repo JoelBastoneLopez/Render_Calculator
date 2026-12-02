@@ -42,10 +42,10 @@ export function LcdDisplay({
       {/* Top micro indicators inside LCD */}
       <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-semibold tracking-wider uppercase text-[var(--lcd-ink-muted)]">
         <div className="flex items-center gap-1.5">
-          <span className="tabular-nums">{renderResult.effectiveFrames.toLocaleString('es-AR')} f</span>
+          <span className="tabular-nums">{renderResult.effectiveFrames.toLocaleString('en-US')} f</span>
           <span>·</span>
           <span className="tabular-nums">
-            {machines} {machines === 1 ? 'PC' : 'PCs'}
+            {machines} {machines === 1 ? 'Node' : 'Nodes'}
           </span>
           {overheadPercent > 0 && (
             <span className="rounded px-1 py-0.2 bg-[#161c17]/12 text-[#161c17]">
@@ -67,7 +67,7 @@ export function LcdDisplay({
                 : 'bg-[#d9381e]/25 text-[#5e1206]'
             }`}
           >
-            {deadlineResult.onTrack ? 'DEADLINE OK' : 'EXCEDIDO'}
+            {deadlineResult.onTrack ? 'ON TRACK' : 'OVER DEADLINE'}
           </span>
         )}
       </div>
@@ -94,7 +94,9 @@ export function LcdDisplay({
                 : 'bg-[#184733]/20 text-[#113525]'
             }`}
           >
-            {deltaMin > 0 ? `+${formatDuration(renderResult.deltaSeconds)}` : `-${formatDuration(Math.abs(renderResult.deltaSeconds))}`}
+            {deltaMin > 0
+              ? `+${formatDuration(renderResult.deltaSeconds)}`
+              : `-${formatDuration(Math.abs(renderResult.deltaSeconds))}`}
           </span>
         )}
       </div>
@@ -102,7 +104,7 @@ export function LcdDisplay({
       {/* Bottom ETA & Copy bar */}
       <div className="mt-2 flex items-center justify-between border-t border-[#161c17]/15 pt-1.5 text-[11px] font-medium text-[#161c17]/85">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="truncate font-semibold">Fin: {formattedEta}</span>
+          <span className="truncate font-semibold">ETA: {formattedEta}</span>
           <span className="hidden sm:inline text-[#161c17]/55 tabular-nums">
             ({renderResult.framesPerHour.toFixed(1)} f/h)
           </span>
@@ -111,11 +113,11 @@ export function LcdDisplay({
         <button
           type="button"
           onClick={handleCopy}
-          title="Copiar resumen"
+          title="Copy summary"
           className="relative z-10 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-semibold bg-[#161c17]/10 hover:bg-[#161c17]/18 active:scale-95 transition"
         >
           {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-          <span>{copied ? 'Copiado' : 'Copiar'}</span>
+          <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
     </div>

@@ -1,0 +1,31 @@
+{
+  "name": "pine-render-calculator",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Braun Pine x Apple Frost Glass 3D Render Time Calculator — Web App (PWA) & Chrome Extension MV3",
+  "scripts": {
+    "dev": "vite --mode web",
+    "generate:icons": "node scripts/generate-icons.mjs",
+    "build:web": "vite build --mode web",
+    "build:ext": "vite build --mode extension",
+    "build": "npm run generate:icons && tsc --noEmit && npm run build:web && npm run build:ext",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "motion": "^12.12.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/chrome": "^0.0.321",
+    "@types/react": "^19.1.5",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

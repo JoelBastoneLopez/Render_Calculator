@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+:root {
+  /* Atmospheric studio backdrop from uploaded reference */
+  --bg-sky-top: #9bb8c5;
+  --bg-sky-bottom: #7b99a8;
+
+  /* Pine Frost Glass materials */
+  --pine-glass: rgba(21, 61, 44, 0.82);
+  --pine-glass-heavy: rgba(16, 48, 35, 0.88);
+  --pine-glass-panel: rgba(18, 54, 39, 0.74);
+  --pine-surface-elevated: rgba(43, 100, 75, 0.56);
+  --pine-surface-hover: rgba(54, 122, 92, 0.68);
+  --pine-well: rgba(10, 31, 22, 0.45);
+  --pine-border-specular: rgba(255, 255, 255, 0.24);
+  --pine-border-subtle: rgba(255, 255, 255, 0.11);
+
+  /* Vintage Olive-Sand LCD Well */
+  --lcd-bg-top: #a39e84;
+  --lcd-bg-bottom: #8e8a71;
+  --lcd-ink: #161c17;
+  --lcd-ink-muted: rgba(22, 28, 23, 0.65);
+
+  /* Signature Signal Orange Accent */
+  --accent-orange: #f26a21;
+  --accent-orange-hover: #ff7a33;
+  --accent-orange-glow: rgba(242, 106, 33, 0.38);
+
+  /* Text tokens with vibrancy */
+  --text-primary: #f3f7f4;
+  --text-secondary: rgba(235, 244, 239, 0.78);
+  --text-muted: rgba(218, 232, 224, 0.56);
+
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.4;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(220, 236, 242, 0.48), transparent 46%),
+    radial-gradient(circle at 82% 85%, rgba(24, 71, 51, 0.22), transparent 52%),
+    linear-gradient(155deg, var(--bg-sky-top) 0%, var(--bg-sky-bottom) 100%);
+  background-attachment: fixed;
+}
+
+html[data-view="popup"],
+html[data-view="popup"] body {
+  width: 396px;
+  min-height: 590px;
+  max-height: 600px;
+  overflow: hidden;
+}
+
+html[data-view="sidepanel"],
+html[data-view="sidepanel"] body {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Apple Frost Glass Layers */
+.pine-chassis {
+  background: linear-gradient(168deg, rgba(28, 76, 55, 0.86) 0%, var(--pine-glass-heavy) 100%);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid var(--pine-border-subtle);
+  box-shadow:
+    inset 0 1px 0 var(--pine-border-specular),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 24px 48px -12px rgba(10, 28, 20, 0.45),
+    0 4px 12px rgba(10, 28, 20, 0.22);
+}
+
+.frost-panel {
+  background: linear-gradient(168deg, rgba(25, 70, 51, 0.78) 0%, var(--pine-glass-panel) 100%);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--pine-border-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 20px 44px -14px rgba(10, 28, 20, 0.40);
+}
+
+.frost-card {
+  background: rgba(14, 42, 30, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Vintage Olive-Sand LCD Screen */
+.lcd-well {
+  position: relative;
+  background: linear-gradient(175deg, var(--lcd-bg-top) 0%, var(--lcd-bg-bottom) 100%);
+  color: var(--lcd-ink);
+  border: 1px solid rgba(12, 24, 17, 0.55);
+  box-shadow:
+    inset 0 3px 8px rgba(14, 24, 17, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.lcd-well::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.04) 38%,
+    transparent 52%
+  );
+  border-radius: inherit;
+}
+
+.tabular-display {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Braun-style Keys: instant pointer-down feedback */
+.tactile-key {
+  background: linear-gradient(180deg, rgba(53, 118, 89, 0.82) 0%, rgba(36, 86, 64, 0.90) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 5px rgba(7, 22, 16, 0.35);
+  color: var(--text-primary);
+  transition: transform 90ms ease-out, background-color 120ms ease-out, box-shadow 90ms ease-out;
+  user-select: none;
+}
+
+.tactile-key:hover {
+  background: linear-gradient(180deg, rgba(64, 134, 102, 0.88) 0%, rgba(43, 100, 75, 0.95) 100%);
+}
+
+.tactile-key:active {
+  transform: scale(0.95);
+  box-shadow:
+    inset 0 2px 4px rgba(7, 22, 16, 0.45),
+    0 1px 2px rgba(7, 22, 16, 0.25);
+}
+
+.tactile-orange {
+  background: linear-gradient(180deg, #ff7932 0%, var(--accent-orange) 100%);
+  border: 1px solid rgba(255, 220, 195, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 12px var(--accent-orange-glow);
+  color: #ffffff;
+  transition: transform 90ms ease-out, filter 120ms ease-out, box-shadow 90ms ease-out;
+  user-select: none;
+}
+
+.tactile-orange:hover {
+  filter: brightness(1.06);
+}
+
+.tactile-orange:active {
+  transform: scale(0.96);
+  box-shadow:
+    inset 0 2px 4px rgba(100, 32, 0, 0.35),
+    0 1px 4px var(--accent-orange-glow);
+}
+
+.pine-input {
+  background: var(--pine-well);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 2px 4px rgba(5, 18, 13, 0.38);
+  color: var(--text-primary);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.pine-input:focus {
+  outline: none;
+  border-color: rgba(242, 106, 33, 0.78);
+  background: rgba(10, 31, 22, 0.65);
+}
+
+.pine-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Custom Range Slider */
+input[type="range"].pine-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(10, 31, 22, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+input[type="range"].pine-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--accent-orange);
+  border: 2px solid #fff3eb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 90ms ease-out;
+}
+
+input[type="range"].pine-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+/* Subtle Frosted Scrollbar */
+.frost-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.frost-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.frost-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+.frost-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Accessibility: Apple Design Reduced Motion / Transparency / Contrast */
+@media (prefers-reduced-motion: reduce) {
+  .tactile-key,
+  .tactile-orange,
+  .pine-input {
+    transition: opacity 150ms ease, background-color 150ms ease !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .pine-chassis,
+  .frost-panel {
+    background: #184733;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .frost-card {
+    background: #133929;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .pine-chassis,
+  .frost-panel,
+  .frost-card,
+  .tactile-key {
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  .lcd-well {
+    border-color: #0b120d;
+  }
+}
